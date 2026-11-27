@@ -10,8 +10,9 @@
 <meta property="og:url" content="https://datumstudio.com.br">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F4F1E9">
-<link rel="icon" type="image/png" href="assets/icone.png">
-<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" href="assets/icone-app.png">
+<link rel="apple-touch-icon" href="assets/icone-app.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,8 +43,8 @@
   nav{max-width:1240px;margin:0 auto;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
   @media(max-width:700px){nav{padding:16px 22px;}}
   .logo{display:flex;align-items:center;line-height:0;}
-  .logo img{height:30px;width:auto;}
-  @media(max-width:700px){.logo img{height:24px;}}
+  .logo img{height:40px;width:auto;}
+  @media(max-width:700px){.logo img{height:32px;}}
   .menu{display:flex;gap:32px;font-size:14px;font-weight:500;}
   .menu a{position:relative;}
   .menu a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .3s;}
@@ -56,7 +57,8 @@
   .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;}
   .hero h1{font-family:var(--sans);font-weight:700;font-size:clamp(56px,11.5vw,176px);line-height:.92;letter-spacing:-.05em;}
   .hero h1 em{font-weight:300;letter-spacing:-.03em;}
-  .hero h1 .dot{color:var(--accent);}
+  .hero h1 .sq{display:inline-block;width:.13em;height:.13em;background:var(--accent);margin-left:.06em;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
   .hero-foot{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:end;}
   .hero-foot p{font-size:18px;max-width:420px;}
   .hero-foot .loc{color:var(--muted);font-size:14px;}
@@ -158,7 +160,7 @@
   .contact-links a:hover .v{color:var(--accent);}
   @media(max-width:860px){.contact-links{grid-template-columns:1fr;}.contact-links a + a{padding-left:0;border-left:none;}}
   .foot{margin-top:100px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:13px;color:#9E998D;}
-  .foot .logo img{height:26px;}
+  .foot .logo img{height:40px;}
 
   /* ---------- Animação de entrada ---------- */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);}
@@ -174,7 +176,7 @@
 
 <header id="topo">
   <nav>
-    <a href="#" class="logo" aria-label="Datum Studio, início"><img src="assets/logo-horizontal.png" alt="Datum Studio"></a>
+    <a href="#" class="logo" aria-label="Datum Studio, início"><img src="assets/datum-horizontal-cor.svg" alt="Datum Studio"></a>
     <div class="menu">
       <a href="#servicos">Serviços</a>
       <a href="#projetos">Projetos</a>
@@ -190,7 +192,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero">
   <div class="wrap">
-    <h1 class="reveal">Do <em>dado</em><br>ao impacto<span class="dot">.</span></h1>
+    <h1 class="reveal">Do <em>dado</em><br>ao impacto<span class="sq" aria-hidden="true"></span><span class="sr">.</span></h1>
     <div class="hero-foot reveal">
       <p>Sistemas, painéis e automações sob medida, do primeiro dado ao sistema em uso.</p>
       <span class="loc">Atendimento remoto em todo o Brasil</span>
@@ -407,7 +409,7 @@
       <a href="https://wa.me/5574988382952" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">(74) 98838-2952</span></a>
     </div>
     <div class="foot">
-      <a href="#" class="logo" aria-label="Voltar ao topo"><img src="assets/logo-horizontal-clara.png" alt="Datum Studio"></a>
+      <a href="#" class="logo" aria-label="Voltar ao topo"><img src="assets/datum-horizontal-cor-negativa.svg" alt="Datum Studio"></a>
       <span>© <span id="ano">2026</span> Datum Studio · Juazeiro - BA</span>
     </div>
   </div>
