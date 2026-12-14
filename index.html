@@ -162,6 +162,38 @@
   .foot{margin-top:100px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:13px;color:#9E998D;}
   .foot .logo img{height:40px;}
 
+  /* ---------- Formulário (uma pergunta por vez) ---------- */
+  #formulario{scroll-margin-top:110px;}
+  .contato-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start;}
+  @media(max-width:900px){.contato-grid{grid-template-columns:1fr;gap:40px;}}
+  .fz{background:var(--bg);color:var(--ink);padding:clamp(24px,4vw,44px);min-height:500px;display:flex;flex-direction:column;}
+  .fz-bar{height:4px;background:var(--line);}
+  .fz-bar i{display:block;height:100%;width:25%;background:var(--accent);transition:width .35s ease;}
+  .fz-passo{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 28px;}
+  .fz h3{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:0 0 8px;outline:0;}
+  .fz h3 em{font-weight:300;}
+  .fz-dica{color:var(--muted);font-size:15px;margin-bottom:22px;}
+  .fz-ops{display:grid;gap:10px;}
+  .fz-op{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 18px;background:transparent;border:1px solid var(--line);color:var(--ink);font:500 16px/1.3 var(--sans);text-align:left;cursor:pointer;transition:border-color .2s,background .2s;}
+  .fz-op:hover{border-color:var(--ink);}
+  .fz-op i{flex:none;width:14px;height:14px;border:1.5px solid var(--muted);transition:background .2s,border-color .2s;}
+  .fz-op[aria-pressed="true"]{border-color:var(--ink);background:var(--bg-alt);}
+  .fz-op[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent);}
+  .fz-campo{width:100%;min-height:56px;padding:12px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 18px var(--sans);}
+  .fz-campo:focus{border-color:var(--ink);outline:none;}
+  .fz-esp{flex:1;min-height:28px;}
+  .fz-nav{display:flex;gap:10px;flex-wrap:wrap;}
+  .fz-nav .btn{cursor:pointer;font-family:var(--sans);background:transparent;color:var(--ink);}
+  .fz-nav .btn{white-space:nowrap;justify-content:center;}
+  @media(max-width:480px){.fz{padding:24px 20px;}.fz-nav .btn{padding:15px 18px;}}
+  .fz-nav .btn.solid{flex:1;justify-content:center;background:var(--ink);color:var(--bg);}
+  .fz-nav .btn.solid:hover{background:var(--accent);border-color:var(--accent);}
+  .fz-nav .btn[disabled],.fz-nav .btn[aria-disabled="true"]{opacity:.35;pointer-events:none;}
+  .fz :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .fz-lado p{color:#B5B0A4;font-size:17px;max-width:380px;margin-bottom:28px;}
+  .fz-lado .contact-links{grid-template-columns:1fr;}
+  .fz-lado .contact-links a + a{padding-left:0;border-left:none;}
+
   /* ---------- Animação de entrada ---------- */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);}
   .reveal.in{opacity:1;transform:none;}
@@ -183,7 +215,7 @@
       <a href="#processo">Processo</a>
       <a href="#sobre">Sobre</a>
     </div>
-    <a href="#contato" class="nav-cta">Fale com a gente</a>
+    <a href="#formulario" class="nav-cta">Fale com a gente</a>
   </nav>
 </header>
 
@@ -344,7 +376,7 @@
         <span class="stack">HTML · JavaScript · Chart.js</span>
       </article>
 
-      <a href="#contato" class="card next reveal">
+      <a href="#formulario" class="card next reveal">
         <span class="num">13</span>
         <span class="tag">Próximo projeto</span>
         <h3>O seu <em>é o próximo.</em></h3>
@@ -412,9 +444,18 @@
   <div class="wrap">
     <span class="label reveal">Contato</span>
     <h2 class="reveal">Vamos tirar<br>sua ideia <em>do papel</em><span class="dot">?</span></h2>
-    <div class="contact-links reveal">
-      <a href="mailto:contato@datumstudio.com.br"><span class="k">E-mail</span><span class="v">contato@datumstudio.com.br</span></a>
-      <a href="https://wa.me/5574988382952" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">(74) 98838-2952</span></a>
+    <div class="contato-grid" id="formulario">
+      <div class="fz reveal" id="fz" aria-live="polite">
+        <noscript><p>Fale com a gente pelo e-mail ou WhatsApp ao lado.</p></noscript>
+      </div>
+      <div class="fz-lado reveal">
+        <p>Quatro perguntas rápidas e a conversa abre no WhatsApp com tudo escrito. É só tocar em enviar.</p>
+        <span class="label">Ou fale direto</span>
+        <div class="contact-links">
+          <a href="mailto:contato@datumstudio.com.br"><span class="k">E-mail</span><span class="v">contato@datumstudio.com.br</span></a>
+          <a href="https://wa.me/5574988382952" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">(74) 98838-2952</span></a>
+        </div>
+      </div>
     </div>
     <div class="foot">
       <a href="#" class="logo" aria-label="Voltar ao topo"><img src="assets/datum-horizontal-cor-negativa.svg" alt="Datum Studio"></a>
@@ -429,6 +470,84 @@
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+
+  // Formulário de contato: uma pergunta por vez, respostas vão para o WhatsApp
+  (function () {
+    const ZAP = '5574988382952';
+    const P = [
+      { t: 'Com o que você <em>precisa de ajuda?</em>', curto: 'Preciso de ajuda com', multi: true,
+        o: ['Um sistema ou aplicativo', 'Painéis de dados e relatórios', 'Automatizar uma rotina', 'Um site ou página', 'Ainda não sei, quero conversar'] },
+      { t: 'Para quem <em>é a solução?</em>', curto: 'Para',
+        o: ['Instituição de saúde ou órgão público', 'Empresa', 'Pequeno negócio', 'Uso pessoal ou profissional autônomo'] },
+      { t: 'Em que <em>momento</em> você está?', curto: 'Momento',
+        o: ['Só tenho a ideia', 'Hoje faço no papel ou em planilhas', 'Já tenho um sistema e quero melhorar', 'Preciso com urgência'] },
+      { t: 'Como posso <em>te chamar?</em>', curto: 'Nome', campo: true }
+    ];
+    const el = document.getElementById('fz');
+    if (!el) return;
+    let i = 0;
+    const r = [[], '', '', ''];
+    const limpa = (h) => h.replace(/<[^>]+>/g, '');
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    const ok = () => (i === 0 ? r[0].length > 0 : i === 3 ? r[3].trim().length >= 2 : !!r[i]);
+    const msg = () => 'Olá, equipe Datum! Vim pelo site.\n\n' +
+      P.map((p, k) => '*' + p.curto + ':* ' + (k === 0 ? r[0].join(', ') : r[k].trim())).join('\n');
+    const link = () => 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg());
+
+    function tela(foco) {
+      const p = P[i];
+      let h = '<div class="fz-bar"><i style="width:' + ((i + 1) / P.length * 100) + '%"></i></div>' +
+        '<div class="fz-passo">' + (i + 1) + ' de ' + P.length + '</div>' +
+        '<h3 tabindex="-1">' + p.t + '</h3>';
+      if (p.campo) {
+        h += '<p class="fz-dica">Só para eu saber com quem estou falando.</p>' +
+          '<label class="sr" for="fz-nome">Seu nome</label>' +
+          '<input class="fz-campo" id="fz-nome" type="text" autocomplete="given-name" placeholder="Seu nome" value="' + esc(r[3]) + '">';
+      } else {
+        h += '<p class="fz-dica">' + (p.multi ? 'Pode marcar mais de uma.' : 'Escolha uma.') + '</p><div class="fz-ops">';
+        p.o.forEach((o, k) => {
+          const on = p.multi ? r[0].includes(o) : r[i] === o;
+          h += '<button type="button" class="fz-op" data-o="' + k + '" aria-pressed="' + on + '"><i aria-hidden="true"></i>' + esc(o) + '</button>';
+        });
+        h += '</div>';
+      }
+      h += '<div class="fz-esp"></div><div class="fz-nav">' +
+        (i ? '<button type="button" class="btn ghost" data-voltar>Voltar</button>' : '') +
+        (i < P.length - 1
+          ? '<button type="button" class="btn solid" data-seguir' + (ok() ? '' : ' disabled') + '>Continuar</button>'
+          : '<a class="btn solid" id="fz-enviar" target="_blank" rel="noopener" href="' + link() + '"' + (ok() ? '' : ' aria-disabled="true" tabindex="-1"') + '>Enviar pelo WhatsApp</a>') +
+        '</div>';
+      el.innerHTML = h;
+      if (foco) { const f = el.querySelector('input,h3'); if (f) f.focus({ preventScroll: true }); }
+    }
+
+    function atualizaEnvio() {
+      const a = document.getElementById('fz-enviar');
+      if (!a) return;
+      a.href = link();
+      if (ok()) { a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); }
+      else { a.setAttribute('aria-disabled', 'true'); a.setAttribute('tabindex', '-1'); }
+    }
+
+    el.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      if (b.dataset.o !== undefined) {
+        const o = P[i].o[+b.dataset.o];
+        if (P[i].multi) { const k = r[0].indexOf(o); k < 0 ? r[0].push(o) : r[0].splice(k, 1); }
+        else r[i] = o;
+        tela(false);
+        el.querySelector('[data-o="' + b.dataset.o + '"]').focus({ preventScroll: true });
+      } else if ('seguir' in b.dataset) { i++; tela(true); }
+      else if ('voltar' in b.dataset) { i--; tela(true); }
+    });
+    el.addEventListener('input', (ev) => { if (ev.target.id === 'fz-nome') { r[3] = ev.target.value; atualizaEnvio(); } });
+    el.addEventListener('keydown', (ev) => {
+      if (ev.target.id === 'fz-nome' && ev.key === 'Enter' && ok()) { ev.preventDefault(); document.getElementById('fz-enviar').click(); }
+    });
+    tela(false);
+  })();
 
   // Animação de entrada
   const io = new IntersectionObserver((entries) => {
